@@ -39,6 +39,7 @@ class SelectiveSSM(nn.Module):
         B, L, D = x.shape
         N = self.d_state
  
+        x_dbl = self.x_proj(x)
         dt_low, Bc, Cc = torch.split(x_dbl, [self.dt_rank, N, N], dim=-1)
         dt = F.softplus(self.dt_proj(dt_low))  
 
